@@ -154,10 +154,13 @@ The bluetooth mark's disc carries the glyph of the device connected, if
 one is. A screen reader hears the rest — the device and its battery, the
 address, the two figures — as the mark's description.
 
-The stay awake mark is an idle inhibitor, and the whole mark is its switch:
-pressed, its disc lights and the notch holds a wayland inhibitor on its
-window, so hypridle neither locks the screen nor turns it off; pressed
-again, the idle daemon is left to its timeouts. A screen reader hears it as
+The stay awake mark is a sleep inhibitor, and the whole mark is its switch:
+pressed, its disc lights and the shell holds a logind sleep inhibitor
+(`systemd-inhibit --what=sleep`), so the machine stays up for whatever runs
+on it or reaches it over the network, while hypridle still locks the screen
+and turns it off, and only its suspend is refused; pressed again, the
+suspend goes through again. Sleeping from the shell lets go of the
+inhibitor first, so it is off after waking up. A screen reader hears it as
 something checked or not, rather than as a button.
 
 The power mark at the end of the head folds the notch and brings out the

@@ -651,9 +651,9 @@ ColumnLayout {
             onClicked: root.notch.panel = "network"
         }
 
-        // The inhibitor: on, the notch holds a wayland inhibitor on its
-        // window and the idle daemon neither locks the screen nor turns it
-        // off; off, the daemon is left to its timeouts.
+        // The inhibitor: on, the shell holds a logind sleep inhibitor, so
+        // the machine stays up while the idle daemon still locks the screen
+        // and turns it off; off, the daemon's suspend goes through again.
         Mark {
             icon: Icons.awake
             lit: Power.awake
